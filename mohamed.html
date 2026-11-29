@@ -24,15 +24,22 @@
   body:not([lang="en"]) .en-only{display:none}
   body[lang="en"] .ar-only{display:none}
 
-  /* ---------- Background marble + particles ---------- */
+  /* ---------- Background marble + particles + geometric SVG ---------- */
   .marble{
-    position:fixed; inset:0; z-index:-2;
+    position:fixed; inset:0; z-index:-3;
     background:
       radial-gradient(circle at 20% 10%, rgba(212,168,75,.12), transparent 40%),
       radial-gradient(circle at 80% 90%, rgba(143,191,58,.10), transparent 45%),
       linear-gradient(160deg,#0a0a0f,#15110a 60%,#07070a);
   }
   #particles{position:fixed; inset:0; z-index:-1; pointer-events:none}
+
+  .geo-bg{
+    position:fixed; top:50%; left:50%; width:900px; height:900px;
+    transform:translate(-50%,-50%); z-index:-2; pointer-events:none;
+    opacity:.07; animation:geoSpin 90s linear infinite;
+  }
+  @keyframes geoSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 
   /* ---------- Top bar ---------- */
   nav{
@@ -65,13 +72,23 @@
     position:absolute; inset:18px; border:1px solid rgba(212,168,75,.35);
     border-radius:24px; pointer-events:none; animation:frameIn 2.2s ease both;
   }
+  .hero-frame::before, .hero-frame::after{
+    content:""; position:absolute; width:36px; height:36px;
+    border:2px solid var(--gold); pointer-events:none;
+  }
+  .hero-frame::before{top:10px; right:10px; border-left:none; border-bottom:none; border-radius:0 12px 0 0}
+  .hero-frame::after{bottom:10px; left:10px; border-right:none; border-top:none; border-radius:0 0 0 12px}
   @keyframes frameIn{from{clip-path:inset(50% 50% 50% 50%)}to{clip-path:inset(0 0 0 0)}}
 
   .crown{
-    width:150px; height:150px; margin:0 auto 10px; position:relative;
+    width:165px; height:165px; margin:0 auto 10px; position:relative;
     animation:spinSlow 26s linear infinite;
   }
+  .crown-inner{
+    position:absolute; inset:18px; animation:spinRev 18s linear infinite;
+  }
   @keyframes spinSlow{to{transform:rotate(360deg)}}
+  @keyframes spinRev{to{transform:rotate(-360deg)}}
   .crown svg{width:100%; height:100%; filter:drop-shadow(0 0 18px rgba(212,168,75,.5))}
 
   .hero h1{
@@ -112,6 +129,18 @@
   .scroll-hint{position:absolute; bottom:24px; left:50%; transform:translateX(-50%); color:var(--gold); font-size:.8rem; letter-spacing:.2em; animation:bob 2s infinite}
   @keyframes bob{50%{transform:translate(-50%,8px)}}
 
+  /* ---------- Decorative SVG Divider ---------- */
+  .ornament-divider{
+    display:flex; align-items:center; justify-content:center; gap:16px;
+    margin:10px auto 0; max-width:340px; opacity:.85;
+  }
+  .ornament-divider svg{width:100%; height:28px; overflow:visible}
+  .ornament-path{
+    stroke-dasharray:300; stroke-dashoffset:300;
+    transition:stroke-dashoffset 2s ease;
+  }
+  .title.in .ornament-path{stroke-dashoffset:0}
+
   /* ---------- Sections ---------- */
   section{padding:110px 6%; position:relative}
   .title{text-align:center; margin-bottom:60px}
@@ -144,12 +173,18 @@
     border:1px solid rgba(212,168,75,.25); transition:transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s;
     transform-style:preserve-3d; perspective:900px;
   }
+  .card::before{
+    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(246,221,142,.18), transparent 60%);
+    opacity:0; transition:opacity .4s;
+  }
+  .card:hover::before{opacity:1}
   .card:hover{box-shadow:0 30px 60px rgba(212,168,75,.25); border-color:var(--gold)}
   .card .ph{aspect-ratio:4/5; overflow:hidden; background:linear-gradient(135deg,#2a1d07,#0d3a20)}
   .card img{width:100%; height:100%; object-fit:cover; display:block; transition:transform 1.2s ease}
   .card:hover img{transform:scale(1.12) rotate(1deg)}
   .card .tag{
-    position:absolute; top:14px; right:14px; background:var(--gold); color:var(--ink);
+    position:absolute; top:14px; right:14px; z-index:3; background:var(--gold); color:var(--ink);
     font-weight:700; padding:6px 14px; border-radius:20px; font-size:.8rem;
     animation:pulse 2.4s infinite;
   }
@@ -194,7 +229,13 @@
   }
   @keyframes bounceIn{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
   .wa{margin-top:22px}
-  .wa a{color:var(--pist); text-decoration:none; font-weight:600; border-bottom:1px dashed var(--pist)}
+  .wa a{
+    display:inline-flex; align-items:center; gap:8px;
+    color:var(--pist); text-decoration:none; font-weight:600;
+    padding:10px 24px; border-radius:30px; border:1px dashed var(--pist);
+    transition:.3s;
+  }
+  .wa a:hover{background:rgba(143,191,58,.15); transform:translateY(-3px)}
   .order .orb{position:absolute; border-radius:50%; background:rgba(212,168,75,.15); filter:blur(30px); animation:drift 12s ease-in-out infinite}
   @keyframes drift{50%{transform:translate(40px,-30px)}}
 
@@ -209,13 +250,14 @@
   }
   @keyframes glow{50%{box-shadow:0 0 22px rgba(143,191,58,.5)}}
 
-  /* ---------- Floating call button ---------- */
+  /* ---------- Floating WhatsApp button ---------- */
   .fab{
     position:fixed; bottom:24px; left:24px; z-index:60; width:62px; height:62px; border-radius:50%;
-    display:grid; place-items:center; background:linear-gradient(135deg,var(--gold-2),var(--gold));
-    box-shadow:0 10px 30px rgba(0,0,0,.5); text-decoration:none; font-size:1.7rem;
-    animation:ring 2.8s infinite;
+    display:grid; place-items:center; background:linear-gradient(135deg,#25D366,#128C7E);
+    color:#fff; box-shadow:0 10px 30px rgba(37,211,102,.45); text-decoration:none;
+    animation:ring 2.8s infinite; transition:.3s;
   }
+  .fab:hover{transform:scale(1.1)}
   body[lang="en"] .fab{left:auto; right:24px}
   @keyframes ring{0%,100%{transform:rotate(0)}5%{transform:rotate(-14deg)}10%{transform:rotate(14deg)}15%{transform:rotate(-8deg)}20%{transform:rotate(0)}}
 
@@ -229,6 +271,18 @@
 </head>
 <body lang="ar">
 <div class="marble"></div>
+
+<!-- Programming Art: Animated Geometric Mandala Background -->
+<svg class="geo-bg" viewBox="0 0 400 400" fill="none" stroke="#d4a84b" stroke-width="1">
+  <circle cx="200" cy="200" r="190"/>
+  <circle cx="200" cy="200" r="150" stroke-dasharray="6 6"/>
+  <circle cx="200" cy="200" r="110"/>
+  <polygon points="200,15 385,200 200,385 15,200"/>
+  <polygon points="69,69 331,69 331,331 69,331"/>
+  <polygon points="200,45 355,200 200,355 45,200" stroke="#8fbf3a"/>
+  <polygon points="90,90 310,90 310,310 90,310" stroke="#8fbf3a"/>
+</svg>
+
 <canvas id="particles"></canvas>
 
 <nav>
@@ -251,19 +305,25 @@
           <stop offset="0" stop-color="#f6dd8e"/><stop offset=".5" stop-color="#d4a84b"/><stop offset="1" stop-color="#8a6420"/>
         </linearGradient>
       </defs>
+      <circle cx="100" cy="100" r="92" fill="none" stroke="url(#g)" stroke-width="1.2" stroke-dasharray="4 6"/>
       <g fill="url(#g)" stroke="#8a6420" stroke-width=".6">
-        <path d="M100 20 L118 60 L100 100 L82 60Z"/>
-        <path d="M100 20 L118 60 L100 100 L82 60Z" transform="rotate(45 100 100)"/>
-        <path d="M100 20 L118 60 L100 100 L82 60Z" transform="rotate(90 100 100)"/>
-        <path d="M100 20 L118 60 L100 100 L82 60Z" transform="rotate(135 100 100)"/>
-        <path d="M100 20 L118 60 L100 100 L82 60Z" transform="rotate(180 100 100)"/>
-        <path d="M100 20 L118 60 L100 100 L82 60Z" transform="rotate(225 100 100)"/>
-        <path d="M100 20 L118 60 L100 100 L82 60Z" transform="rotate(270 100 100)"/>
-        <path d="M100 20 L118 60 L100 100 L82 60Z" transform="rotate(315 100 100)"/>
+        <path d="M100 16 L118 58 L100 100 L82 58Z"/>
+        <path d="M100 16 L118 58 L100 100 L82 58Z" transform="rotate(45 100 100)"/>
+        <path d="M100 16 L118 58 L100 100 L82 58Z" transform="rotate(90 100 100)"/>
+        <path d="M100 16 L118 58 L100 100 L82 58Z" transform="rotate(135 100 100)"/>
+        <path d="M100 16 L118 58 L100 100 L82 58Z" transform="rotate(180 100 100)"/>
+        <path d="M100 16 L118 58 L100 100 L82 58Z" transform="rotate(225 100 100)"/>
+        <path d="M100 16 L118 58 L100 100 L82 58Z" transform="rotate(270 100 100)"/>
+        <path d="M100 16 L118 58 L100 100 L82 58Z" transform="rotate(315 100 100)"/>
       </g>
-      <circle cx="100" cy="100" r="22" fill="#8fbf3a" stroke="#f6dd8e" stroke-width="2"/>
-      <circle cx="100" cy="100" r="8" fill="#d4e89a"/>
+      <circle cx="100" cy="100" r="24" fill="#8fbf3a" stroke="#f6dd8e" stroke-width="2"/>
+      <circle cx="100" cy="100" r="9" fill="#d4e89a"/>
     </svg>
+    <div class="crown-inner">
+      <svg viewBox="0 0 200 200">
+        <polygon points="100,32 168,100 100,168 32,100" fill="none" stroke="#f6dd8e" stroke-width="1.2" opacity=".7"/>
+      </svg>
+    </div>
   </div>
   <h1 class="ar-only">الشيف محمد الحسن</h1>
   <h1 class="en-only">Şef Muhammed El-Hasan</h1>
@@ -272,7 +332,7 @@
   <p class="tagline ar-only">طعم أصيل، فستق حلبي، وعجينة تذوب في الفم. كل قطعة تُصنع بحب ومهارة الشيف محمد.</p>
   <p class="tagline en-only">Authentic taste, real pistachio and pastry that melts in your mouth. Every piece handcrafted by Chef Muhammed.</p>
   <div class="cta">
-    <a class="btn btn-gold" href="tel:+905314904736"><span class="ar-only">اتصل واطلب</span><span class="en-only">Call to Order</span></a>
+    <a class="btn btn-gold" href="https://wa.me/905822108352?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B4%D9%8A%D9%81%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9" target="_blank" rel="noopener"><span class="ar-only">اطلب عبر واتساب</span><span class="en-only">Order on WhatsApp</span></a>
     <a class="btn btn-line" href="#gallery"><span class="ar-only">شاهد الإعلانات</span><span class="en-only">View Offers</span></a>
   </div>
   <div class="scroll-hint">↓</div>
@@ -281,10 +341,10 @@
 <!-- TICKER -->
 <div class="ticker">
   <div class="ticker-track">
-    <span class="ar-only">🥇 بقلاوة بالفستق الحلبي</span><span class="ar-only">✨ كنافة ناعمة</span><span class="ar-only">🌿 بقلاوة خضراء</span><span class="ar-only">🍫 براونيز الفستق والشوكولاتة</span><span class="ar-only">🎁 طلبات الأعراس والمناسبات</span><span class="ar-only">📞 <b>+90 531 490 47 36</b></span>
-    <span class="en-only">🥇 Pistachio Baklava</span><span class="en-only">✨ Soft Kunafa</span><span class="en-only">🌿 Green Baklava</span><span class="en-only">🍫 Pistachio & Chocolate Brownies</span><span class="en-only">🎁 Weddings & Events Orders</span><span class="en-only">📞 <b>+90 531 490 47 36</b></span>
-    <span class="ar-only">🥇 بقلاوة بالفستق الحلبي</span><span class="ar-only">✨ كنافة ناعمة</span><span class="ar-only">🌿 بقلاوة خضراء</span><span class="ar-only">🍫 براونيز الفستق والشوكولاتة</span><span class="ar-only">🎁 طلبات الأعراس والمناسبات</span><span class="ar-only">📞 <b>+90 531 490 47 36</b></span>
-    <span class="en-only">🥇 Pistachio Baklava</span><span class="en-only">✨ Soft Kunafa</span><span class="en-only">🌿 Green Baklava</span><span class="en-only">🍫 Pistachio & Chocolate Brownies</span><span class="en-only">🎁 Weddings & Events Orders</span><span class="en-only">📞 <b>+90 531 490 47 36</b></span>
+    <span class="ar-only">🥇 بقلاوة بالفستق الحلبي</span><span class="ar-only">✨ كنافة ناعمة</span><span class="ar-only">🌿 بقلاوة خضراء</span><span class="ar-only">🍫 براونيز الفستق والشوكولاتة</span><span class="ar-only">🎁 طلبات الأعراس والمناسبات</span><span class="ar-only">📞 <b>+90 582 210 83 52</b></span>
+    <span class="en-only">🥇 Pistachio Baklava</span><span class="en-only">✨ Soft Kunafa</span><span class="en-only">🌿 Green Baklava</span><span class="en-only">🍫 Pistachio & Chocolate Brownies</span><span class="en-only">🎁 Weddings & Events Orders</span><span class="en-only">📞 <b>+90 582 210 83 52</b></span>
+    <span class="ar-only">🥇 بقلاوة بالفستق الحلبي</span><span class="ar-only">✨ كنافة ناعمة</span><span class="ar-only">🌿 بقلاوة خضراء</span><span class="ar-only">🍫 براونيز الفستق والشوكولاتة</span><span class="ar-only">🎁 طلبات الأعراس والمناسبات</span><span class="ar-only">📞 <b>+90 582 210 83 52</b></span>
+    <span class="en-only">🥇 Pistachio Baklava</span><span class="en-only">✨ Soft Kunafa</span><span class="en-only">🌿 Green Baklava</span><span class="en-only">🍫 Pistachio & Chocolate Brownies</span><span class="en-only">🎁 Weddings & Events Orders</span><span class="en-only">📞 <b>+90 582 210 83 52</b></span>
   </div>
 </div>
 
@@ -320,48 +380,17 @@
   <div class="title reveal">
     <h2 class="ar-only">إعلاناتنا ومنتجاتنا</h2>
     <h2 class="en-only">Our Ads & Products</h2>
-    <div class="line"></div>
+    <div class="ornament-divider">
+      <svg viewBox="0 0 300 24">
+        <path class="ornament-path" d="M10,12 L125,12 M175,12 L290,12" stroke="#d4a84b" stroke-width="1.5" fill="none"/>
+        <polygon points="150,2 162,12 150,22 138,12" fill="none" stroke="#f6dd8e" stroke-width="1.5"/>
+        <circle cx="150" cy="12" r="3" fill="#8fbf3a"/>
+      </svg>
+    </div>
     <p class="ar-only">اختر ما يناسب ذوقك</p>
     <p class="en-only">Choose what suits your taste</p>
   </div>
-  <div class="gallery">
-    <div class="card reveal">
-      <div class="ph"><img src="vava1.jpg" alt="Round pistachio baklava"></div>
-      <span class="tag ar-only">الأكثر طلباً</span><span class="tag en-only">Best Seller</span>
-      <div class="info">
-        <h4 class="ar-only">بقلاوه بالفستق وبشوكلاته</h4><h4 class="en-only">Round Pistachio Baklava</h4>
-        <p class="ar-only">Antep Fıstığı Kreması.</p>
-        <p class="en-only">Golden crispy layers with Aleppo pistachio filling and a pistachio crown.</p>
-      </div>
-    </div>
-    <div class="card reveal d1">
-      <div class="ph"><img src="vava2.jpg" alt="Green pistachio baklava"></div>
-      <span class="tag ar-only">فستق أخضر</span><span class="tag en-only">Green Pistachio</span>
-      <div class="info">
-        <h4 class="ar-only">فشتق بقلاوه</h4><h4 class="en-only">Green Pistachio Baklava</h4>
-        <p class="ar-only">فستق بقلاوه عينتاب.</p>
-        <p class="en-only">Square pieces coated in finely ground Aleppo pistachio.</p>
-      </div>
-    </div>
-    <div class="card reveal d2">
-      <div class="ph"><img src="vava3.jpg" alt="Kunafa"></div>
-      <span class="tag ar-only">طازجة</span><span class="tag en-only">Fresh</span>
-      <div class="info">
-        <h4 class="ar-only">منوع من اشكال البقلاوه</h4><h4 class="en-only">Pistachio Kunafa</h4>
-        <p class="ar-only">بما تشتهي الانفس.</p>
-        <p class="en-only">Soft shredded pastry with syrup and pistachio, served warm.</p>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="ph"><img src="vava4.jpg" alt="Pistachio and chocolate squares"></div>
-      <span class="tag ar-only">جديد</span><span class="tag en-only">New</span>
-      <div class="info">
-        <h4 class="ar-only">جوز بقلاوه</h4><h4 class="en-only">Pistachio & Chocolate Squares</h4>
-        <p class="ar-only">مزيج الجوز بقلاوه.</p>
-        <p class="en-only">Green pistachio and cocoa squares in one elegant tray.</p>
-      </div>
-    </div>
-  </div>
+  <div class="gallery" id="galleryContainer"></div>
 </section>
 
 <!-- STEPS -->
@@ -385,11 +414,15 @@
     <div class="orb" style="width:200px;height:200px;bottom:-60px;right:-40px;animation-delay:3s"></div>
     <h2 class="ar-only">اطلب الآن</h2>
     <h2 class="en-only">Order Now</h2>
-    <p class="ar-only">للطلبات والاستفسارات والمناسبات، تواصل معنا مباشرة.</p>
-    <p class="en-only">For orders, inquiries and events, contact us directly.</p>
-    <a class="phone" href="tel:+905314904736">+90 531 490 47 36</a>
+    <p class="ar-only">للطلبات والاستفسارات والمناسبات، تواصل معنا مباشرة عبر واتساب أو الهاتف.</p>
+    <p class="en-only">For orders, inquiries and events, contact us directly via WhatsApp or phone.</p>
+    <a class="phone" href="https://wa.me/905822108352?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B4%D9%8A%D9%81%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9" target="_blank" rel="noopener">+90 582 210 83 52</a>
     <div class="wa">
-      <a href="https://wa.me/905314904736" target="_blank" rel="noopener"><span class="ar-only">أو راسلنا على واتساب</span><span class="en-only">Or message us on WhatsApp</span></a>
+      <a href="https://wa.me/905822108352?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B4%D9%8A%D9%81%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span class="ar-only">راسلنا مباشرة على واتساب</span>
+        <span class="en-only">Message us directly on WhatsApp</span>
+      </a>
     </div>
   </div>
 </section>
@@ -403,9 +436,105 @@
   <div class="dev en-only">Developed by: Hamza Al-Hamada</div>
 </footer>
 
-<a class="fab" href="tel:+905822108352" aria-label="Call">📞</a>
+<a class="fab" href="https://wa.me/905822108352?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B4%D9%8A%D9%81%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+</a>
 
 <script>
+  // Default products synced with Admin Panel
+  const DEFAULT_PRODUCTS = [
+    {
+      id: 'def-1',
+      nameAr: 'بقلاوه بالفستق وبشوكلاته',
+      nameEn: 'Round Pistachio Baklava',
+      descAr: 'Antep Fıstığı Kreması.',
+      descEn: 'Golden crispy layers with Aleppo pistachio filling and a pistachio crown.',
+      tagAr: 'الأكثر طلباً',
+      tagEn: 'Best Seller',
+      img: 'vava1.jpg'
+    },
+    {
+      id: 'def-2',
+      nameAr: 'فشتق بقلاوه',
+      nameEn: 'Green Pistachio Baklava',
+      descAr: 'فستق بقلاوه عينتاب.',
+      descEn: 'Square pieces coated in finely ground Aleppo pistachio.',
+      tagAr: 'فستق أخضر',
+      tagEn: 'Green Pistachio',
+      img: 'vava2.jpg'
+    },
+    {
+      id: 'def-3',
+      nameAr: 'منوع من اشكال البقلاوه',
+      nameEn: 'Pistachio Kunafa',
+      descAr: 'بما تشتهي الانفس.',
+      descEn: 'Soft shredded pastry with syrup and pistachio, served warm.',
+      tagAr: 'طازجة',
+      tagEn: 'Fresh',
+      img: 'vava3.jpg'
+    },
+    {
+      id: 'def-4',
+      nameAr: 'جوز بقلاوه',
+      nameEn: 'Pistachio & Chocolate Squares',
+      descAr: 'مزيج الجوز بقلاوه.',
+      descEn: 'Green pistachio and cocoa squares in one elegant tray.',
+      tagAr: 'جديد',
+      tagEn: 'New',
+      img: 'vava4.jpg'
+    }
+  ];
+
+  function getProducts() {
+    const stored = localStorage.getItem('baklava_products_v1');
+    if (stored === null) {
+      localStorage.setItem('baklava_products_v1', JSON.stringify(DEFAULT_PRODUCTS));
+      return DEFAULT_PRODUCTS;
+    }
+    try {
+      return JSON.parse(stored);
+    } catch (e) {
+      return DEFAULT_PRODUCTS;
+    }
+  }
+
+  function renderGallery() {
+    const container = document.getElementById('galleryContainer');
+    const products = getProducts();
+    container.innerHTML = '';
+
+    products.forEach((item, index) => {
+      const delayClass = index % 4 === 1 ? 'd1' : index % 4 === 2 ? 'd2' : index % 4 === 3 ? 'd3' : '';
+      const card = document.createElement('div');
+      card.className = `card reveal ${delayClass}`;
+      card.innerHTML = `
+        <div class="ph"><img src="${item.img}" alt="${item.nameAr}" loading="lazy"></div>
+        <span class="tag ar-only">${item.tagAr || 'فاخر'}</span>
+        <span class="tag en-only">${item.tagEn || 'Premium'}</span>
+        <div class="info">
+          <h4 class="ar-only">${item.nameAr}</h4>
+          <h4 class="en-only">${item.nameEn || item.nameAr}</h4>
+          <p class="ar-only">${item.descAr}</p>
+          <p class="en-only">${item.descEn || item.descAr}</p>
+        </div>
+      `;
+      container.appendChild(card);
+
+      // 3D tilt + light shimmer on cards
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        card.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
+        card.style.setProperty('--my', `${(y + 0.5) * 100}%`);
+        card.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-8px)`;
+      });
+      card.addEventListener('mouseleave', () => card.style.transform = '');
+    });
+
+    // Observe newly added elements
+    document.querySelectorAll('.reveal, .title').forEach(el => io.observe(el));
+  }
+
   // Language toggle
   const body = document.body, btn = document.getElementById('langBtn');
   btn.addEventListener('click', () => {
@@ -421,38 +550,53 @@
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: .15 });
-  document.querySelectorAll('.reveal, .title').forEach(el => io.observe(el));
 
-  // 3D tilt on cards
-  document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      card.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-8px)`;
-    });
-    card.addEventListener('mouseleave', () => card.style.transform = '');
+  renderGallery();
+
+  // Live sync if admin modifies products in another tab
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'baklava_products_v1') {
+      renderGallery();
+    }
   });
 
-  // Golden particles (floating baklava-gold dust)
+  // Golden & Pistachio particles + constellation lines
   const cv = document.getElementById('particles'), ctx = cv.getContext('2d');
   let W, H, pts = [];
   function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
   resize(); addEventListener('resize', resize);
-  for (let i = 0; i < 70; i++) pts.push({
+  for (let i = 0; i < 75; i++) pts.push({
     x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-    r: Math.random() * 2.2 + .4, s: Math.random() * .6 + .15,
-    a: Math.random() * Math.PI * 2, green: Math.random() < .25
+    r: Math.random() * 2.4 + .5, s: Math.random() * .6 + .15,
+    a: Math.random() * Math.PI * 2, green: Math.random() < .28
   });
   (function draw(){
     ctx.clearRect(0, 0, W, H);
-    pts.forEach(p => {
-      p.y -= p.s; p.a += .01; p.x += Math.sin(p.a) * .4;
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      p.y -= p.s; p.a += .012; p.x += Math.sin(p.a) * .45;
       if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+
+      // Subtle golden connecting threads between close particles
+      for (let j = i + 1; j < pts.length; j++) {
+        const p2 = pts[j];
+        const dx = p.x - p2.x, dy = p.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 95) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(212, 168, 75, ${(1 - dist / 95) * 0.14})`;
+          ctx.lineWidth = 0.6;
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+      }
+
       ctx.beginPath();
-      ctx.fillStyle = p.green ? 'rgba(143,191,58,.6)' : 'rgba(246,221,142,.55)';
+      ctx.fillStyle = p.green ? 'rgba(143,191,58,.65)' : 'rgba(246,221,142,.6)';
       ctx.shadowBlur = 10; ctx.shadowColor = p.green ? '#8fbf3a' : '#d4a84b';
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-    });
+    }
     requestAnimationFrame(draw);
   })();
 </script>
