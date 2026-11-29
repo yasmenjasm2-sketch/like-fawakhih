@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم | الشيف محمد الحسن</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#d4a84b; --gold-2:#f6dd8e; --gold-3:#8a6420;
+    --ink:#07070a; --ink-2:#12101a; --cream:#fbf3de;
+    --pist:#8fbf3a; --danger:#e05252;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Cairo',sans-serif;
+    background:var(--ink); color:var(--cream);
+    min-height:100vh; overflow-x:hidden;
+  }
+
+  /* Background */
+  .marble{
+    position:fixed; inset:0; z-index:-2;
+    background:
+      radial-gradient(circle at 15% 15%, rgba(212,168,75,.14), transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(143,191,58,.12), transparent 45%),
+      linear-gradient(160deg,#0a0a0f,#15110a 60%,#07070a);
+  }
+  #particles{position:fixed; inset:0; z-index:-1; pointer-events:none}
+
+  /* Login Overlay */
+  .login-screen{
+    position:fixed; inset:0; z-index:100;
+    display:flex; align-items:center; justify-content:center;
+    padding:20px; backdrop-filter:blur(16px);
+    background:rgba(7,7,10,.88);
+    transition:opacity .5s ease, visibility .5s ease;
+  }
+  .login-screen.hidden{opacity:0; visibility:hidden; pointer-events:none}
+  .login-box{
+    width:100%; max-width:420px; padding:42px 32px;
+    border-radius:28px; background:var(--ink-2);
+    border:1px solid rgba(212,168,75,.45);
+    box-shadow:0 30px 70px rgba(0,0,0,.8);
+    text-align:center; position:relative;
+    animation:popIn .7s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes popIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
+  .login-box h1{
+    font-family:'Amiri',serif; font-size:2.2rem; color:var(--gold-2);
+    margin-bottom:6px;
+  }
+  .login-box p{font-size:.92rem; opacity:.75; margin-bottom:26px}
+  .input-group{margin-bottom:18px; text-align:right}
+  .input-group label{display:block; font-size:.88rem; color:var(--gold); margin-bottom:6px}
+  input[type="password"], input[type="text"], textarea{
+    width:100%; padding:13px 16px; border-radius:14px;
+    border:1px solid rgba(212,168,75,.35); background:rgba(7,7,10,.7);
+    color:var(--cream); font-family:inherit; font-size:1rem;
+    outline:none; transition:.3s;
+  }
+  input:focus, textarea:focus{
+    border-color:var(--gold-2);
+    box-shadow:0 0 18px rgba(212,168,75,.25);
+  }
+  .err-msg{color:var(--danger); font-size:.85rem; margin-top:8px; min-height:20px}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:13px 28px; border-radius:50px; border:none; cursor:pointer;
+    font-family:inherit; font-weight:700; font-size:1rem; transition:.35s;
+    text-decoration:none;
+  }
+  .btn-gold{
+    background:linear-gradient(135deg,var(--gold-2),var(--gold),var(--gold-3));
+    color:var(--ink); box-shadow:0 10px 25px rgba(212,168,75,.3);
+    width:100%;
+  }
+  .btn-gold:hover{transform:translateY(-3px); box-shadow:0 14px 35px rgba(212,168,75,.5)}
+  .btn-outline{
+    background:transparent; border:1px solid var(--gold); color:var(--gold-2);
+    padding:8px 18px; font-size:.88rem;
+  }
+  .btn-outline:hover{background:rgba(212,168,75,.15)}
+
+  /* Top Header */
+  header{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+    padding:18px 6%; border-bottom:1px solid rgba(212,168,75,.25);
+    background:rgba(18,16,26,.8); backdrop-filter:blur(12px);
+    position:sticky; top:0; z-index:40;
+  }
+  .brand{display:flex; align-items:center; gap:12px}
+  .brand h2{font-family:'Amiri',serif; font-size:1.7rem; color:var(--gold-2)}
+  .brand span{
+    font-size:.78rem; padding:4px 12px; border-radius:20px;
+    background:rgba(143,191,58,.15); border:1px solid var(--pist); color:var(--pist);
+  }
+  .header-actions{display:flex; gap:10px; align-items:center}
+
+  /* Main Dashboard */
+  .container{max-width:1280px; margin:40px auto; padding:0 5%}
+  .grid-layout{display:grid; grid-template-columns:390px 1fr; gap:34px; align-items:start}
+
+  /* Add Product Card */
+  .panel{
+    background:var(--ink-2); border:1px solid rgba(212,168,75,.3);
+    border-radius:26px; padding:28px; box-shadow:0 20px 50px rgba(0,0,0,.5);
+  }
+  .panel h3{
+    font-family:'Amiri',serif; font-size:1.8rem; color:var(--gold-2);
+    margin-bottom:20px; display:flex; align-items:center; gap:10px;
+  }
+
+  /* File Upload Dropzone */
+  .upload-area{
+    border:2px dashed rgba(212,168,75,.45); border-radius:18px;
+    padding:22px; text-align:center; cursor:pointer; transition:.3s;
+    background:rgba(7,7,10,.45); position:relative; overflow:hidden;
+  }
+  .upload-area:hover{border-color:var(--gold-2); background:rgba(212,168,75,.07)}
+  .upload-area input{position:absolute; inset:0; opacity:0; cursor:pointer}
+  .upload-preview{
+    width:100%; max-height:210px; object-fit:cover; border-radius:12px;
+    margin-top:12px; display:none; border:1px solid var(--gold);
+  }
+
+  /* Products List */
+  .products-header{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    margin-bottom:22px;
+  }
+  .products-header h3{margin-bottom:0}
+  .count-badge{
+    background:rgba(212,168,75,.15); border:1px solid var(--gold);
+    color:var(--gold-2); padding:4px 14px; border-radius:20px; font-size:.88rem;
+  }
+  .products-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:22px;
+  }
+  .p-card{
+    background:rgba(7,7,10,.7); border:1px solid rgba(212,168,75,.25);
+    border-radius:20px; overflow:hidden; display:flex; flex-direction:column;
+    transition:.35s; position:relative;
+  }
+  .p-card:hover{transform:translateY(-6px); border-color:var(--gold); box-shadow:0 16px 35px rgba(212,168,75,.18)}
+  .p-card img{width:100%; aspect-ratio:4/4; object-fit:cover; background:#1c160d}
+  .p-tag{
+    position:absolute; top:10px; right:10px; background:var(--gold); color:var(--ink);
+    font-size:.75rem; font-weight:700; padding:4px 12px; border-radius:16px;
+  }
+  .p-body{padding:16px; flex:1; display:flex; flex-direction:column}
+  .p-body h4{font-family:'Amiri',serif; font-size:1.35rem; color:var(--gold-2); margin-bottom:4px}
+  .p-body p{font-size:.88rem; opacity:.78; margin-bottom:16px; flex:1}
+  .btn-del{
+    width:100%; padding:10px; border-radius:12px; border:1px solid rgba(224,82,82,.5);
+    background:rgba(224,82,82,.12); color:#ff8080; font-family:inherit;
+    font-weight:700; cursor:pointer; transition:.3s;
+  }
+  .btn-del:hover{background:var(--danger); color:#fff; border-color:var(--danger)}
+
+  /* Toast Notification */
+  .toast{
+    position:fixed; bottom:24px; right:24px; z-index:200;
+    background:linear-gradient(135deg,var(--gold-2),var(--gold));
+    color:var(--ink); padding:14px 24px; border-radius:16px;
+    font-weight:700; box-shadow:0 15px 35px rgba(0,0,0,.5);
+    transform:translateY(120px); opacity:0; transition:.4s ease;
+  }
+  .toast.show{transform:translateY(0); opacity:1}
+
+  @media(max-width:920px){
+    .grid-layout{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="marble"></div>
+<canvas id="particles"></canvas>
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <svg width="64" height="64" viewBox="0 0 200 200" style="margin-bottom:10px">
+      <circle cx="100" cy="100" r="90" fill="none" stroke="#d4a84b" stroke-width="3" stroke-dasharray="8 8"/>
+      <polygon points="100,25 175,100 100,175 25,100" fill="none" stroke="#f6dd8e" stroke-width="3"/>
+      <circle cx="100" cy="100" r="24" fill="#8fbf3a"/>
+    </svg>
+    <h1>لوحة إدارة الشيف</h1>
+    <p>أدخل كلمة المرور للدخول إلى إدارة منتجات البقلاوة</p>
+    <form id="loginForm">
+      <div class="input-group">
+        <label for="passInput">كلمة المرور</label>
+        <input type="password" id="passInput" placeholder="••••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-gold">دخول إلى اللوحة</button>
+      <div class="err-msg" id="loginErr"></div>
+    </form>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <h2>الشيف محمد الحسن</h2>
+    <span>لوحة الإدارة</span>
+  </div>
+  <div class="header-actions">
+    <a href="index.html" target="_blank" class="btn btn-outline">معاينة الموقع ↗</a>
+    <button id="resetBtn" class="btn btn-outline" style="border-color:var(--pist);color:var(--pist)">استعادة الافتراضي</button>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+  <div class="grid-layout">
+    <!-- Add Product Form -->
+    <div class="panel">
+      <h3>✨ إضافة بقلاوة جديدة</h3>
+      <form id="addForm">
+        <div class="input-group">
+          <label for="pName">اسم البقلاوة *</label>
+          <input type="text" id="pName" placeholder="مثال: بقلاوة ملكية بالفستق الحلبي" required>
+        </div>
+        <div class="input-group">
+          <label for="pTag">الشارة (اختياري)</label>
+          <input type="text" id="pTag" placeholder="مثال: جديد / الأكثر طلباً / فاخر" value="جديد">
+        </div>
+        <div class="input-group">
+          <label for="pDesc">وصف البقلاوة *</label>
+          <textarea id="pDesc" rows="3" placeholder="اكتب وصفاً شهياً للبقلاوة ومكوناتها..." required></textarea>
+        </div>
+        <div class="input-group">
+          <label>صورة البقلاوة *</label>
+          <div class="upload-area" id="uploadArea">
+            <div style="font-size:2rem;color:var(--gold)">📸</div>
+            <div style="font-size:.9rem;margin-top:4px">اضغط هنا لاختيار صورة البقلاوة</div>
+            <div style="font-size:.75rem;opacity:.6;margin-top:2px">يتم ضغط الصورة تلقائياً لتعمل بسرعة فائقة</div>
+            <input type="file" id="pImage" accept="image/*" required>
+            <img id="previewImg" class="upload-preview" alt="معاينة">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold">نشر في واجهة المستخدم</button>
+      </form>
+    </div>
+
+    <!-- Manage Products -->
+    <div class="panel">
+      <div class="products-header">
+        <h3>📦 منتجات البقلاوة المعروضة حالياً</h3>
+        <span class="count-badge" id="countBadge">0 منتجات</span>
+      </div>
+      <div class="products-grid" id="adminProductsGrid"></div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast">تم الحفظ بنجاح!</div>
+
+<script>
+  const ADMIN_PASS = 'mohamed537';
+  const AUTH_KEY = 'baklava_admin_logged_in';
+  const STORAGE_KEY = 'baklava_products_v1';
+
+  const DEFAULT_PRODUCTS = [
+    {
+      id: 'def-1',
+      nameAr: 'بقلاوه بالفستق وبشوكلاته',
+      nameEn: 'Round Pistachio Baklava',
+      descAr: 'Antep Fıstığı Kreması.',
+      descEn: 'Golden crispy layers with Aleppo pistachio filling and a pistachio crown.',
+      tagAr: 'الأكثر طلباً',
+      tagEn: 'Best Seller',
+      img: 'vava1.jpg'
+    },
+    {
+      id: 'def-2',
+      nameAr: 'فشتق بقلاوه',
+      nameEn: 'Green Pistachio Baklava',
+      descAr: 'فستق بقلاوه عينتاب.',
+      descEn: 'Square pieces coated in finely ground Aleppo pistachio.',
+      tagAr: 'فستق أخضر',
+      tagEn: 'Green Pistachio',
+      img: 'vava2.jpg'
+    },
+    {
+      id: 'def-3',
+      nameAr: 'منوع من اشكال البقلاوه',
+      nameEn: 'Pistachio Kunafa',
+      descAr: 'بما تشتهي الانفس.',
+      descEn: 'Soft shredded pastry with syrup and pistachio, served warm.',
+      tagAr: 'طازجة',
+      tagEn: 'Fresh',
+      img: 'vava3.jpg'
+    },
+    {
+      id: 'def-4',
+      nameAr: 'جوز بقلاوه',
+      nameEn: 'Pistachio & Chocolate Squares',
+      descAr: 'مزيج الجوز بقلاوه.',
+      descEn: 'Green pistachio and cocoa squares in one elegant tray.',
+      tagAr: 'جديد',
+      tagEn: 'New',
+      img: 'vava4.jpg'
+    }
+  ];
+
+  // Check saved login state (only asks password the first time)
+  const loginScreen = document.getElementById('loginScreen');
+  if (localStorage.getItem(AUTH_KEY) === 'true') {
+    loginScreen.classList.add('hidden');
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = document.getElementById('passInput').value.trim();
+    if (val === ADMIN_PASS) {
+      localStorage.setItem(AUTH_KEY, 'true');
+      loginScreen.classList.add('hidden');
+      showToast('مرحباً بك يا شيف محمد!');
+    } else {
+      document.getElementById('loginErr').textContent = 'كلمة المرور غير صحيحة، حاول مرة أخرى.';
+    }
+  });
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function getProducts() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === null) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_PRODUCTS));
+      return DEFAULT_PRODUCTS;
+    }
+    try {
+      return JSON.parse(stored);
+    } catch (e) {
+      return DEFAULT_PRODUCTS;
+    }
+  }
+
+  function saveProducts(list) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch (e) {
+      alert('مساحة التخزين ممتلئة، يرجى حذف بعض المنتجات القديمة أولاً.');
+    }
+  }
+
+  // Image compression helper so localStorage never overflows
+  let compressedImageBase64 = '';
+  document.getElementById('pImage').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const MAX_W = 750;
+        const scale = Math.min(1, MAX_W / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        compressedImageBase64 = canvas.toDataURL('image/jpeg', 0.82);
+
+        const prev = document.getElementById('previewImg');
+        prev.src = compressedImageBase64;
+        prev.style.display = 'block';
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Add new Baklava product
+  document.getElementById('addForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!compressedImageBase64) {
+      alert('يرجى اختيار صورة للبقلاوة أولاً.');
+      return;
+    }
+
+    const name = document.getElementById('pName').value.trim();
+    const tag = document.getElementById('pTag').value.trim() || 'جديد';
+    const desc = document.getElementById('pDesc').value.trim();
+
+    const products = getProducts();
+    const newProduct = {
+      id: 'prod-' + Date.now(),
+      nameAr: name,
+      nameEn: name,
+      descAr: desc,
+      descEn: desc,
+      tagAr: tag,
+      tagEn: tag,
+      img: compressedImageBase64
+    };
+
+    products.unshift(newProduct);
+    saveProducts(products);
+    renderAdminProducts();
+
+    // Reset form
+    e.target.reset();
+    compressedImageBase64 = '';
+    const prev = document.getElementById('previewImg');
+    prev.style.display = 'none';
+    prev.src = '';
+
+    showToast('تمت إضافة البقلاوة وإرسالها إلى واجهة الموقع بنجاح!');
+  });
+
+  // Delete product (works for both default and newly added products)
+  window.deleteProduct = function(id) {
+    if (!confirm('هل أنت متأكد من حذف هذا المنتج نهائياً من الموقع؟')) return;
+    let products = getProducts();
+    products = products.filter(p => p.id !== id);
+    saveProducts(products);
+    renderAdminProducts();
+    showToast('تم حذف المنتج بنجاح.');
+  };
+
+  // Restore default products
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    if (!confirm('هل تريد استعادة المنتجات الأساسية الأربعة؟')) return;
+    saveProducts(DEFAULT_PRODUCTS);
+    renderAdminProducts();
+    showToast('تمت استعادة المنتجات الأساسية.');
+  });
+
+  function renderAdminProducts() {
+    const grid = document.getElementById('adminProductsGrid');
+    const badge = document.getElementById('countBadge');
+    const products = getProducts();
+
+    badge.textContent = `${products.length} منتج`;
+    grid.innerHTML = '';
+
+    if (products.length === 0) {
+      grid.innerHTML = '<p style="opacity:.6;grid-column:1/-1;text-align:center;padding:40px 0">لا توجد منتجات معروضة حالياً. أضف منتجاً جديداً من القائمة الجانبية.</p>';
+      return;
+    }
+
+    products.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'p-card';
+      card.innerHTML = `
+        <span class="p-tag">${item.tagAr || 'فاخر'}</span>
+        <img src="${item.img}" alt="${item.nameAr}">
+        <div class="p-body">
+          <h4>${item.nameAr}</h4>
+          <p>${item.descAr}</p>
+          <button class="btn-del" onclick="deleteProduct('${item.id}')">🗑️ حذف المنتج</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  renderAdminProducts();
+
+  // Golden particles animation
+  const cv = document.getElementById('particles'), ctx = cv.getContext('2d');
+  let W, H, pts = [];
+  function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  resize(); addEventListener('resize', resize);
+  for (let i = 0; i < 45; i++) pts.push({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    r: Math.random() * 2 + .5, s: Math.random() * .5 + .15,
+    a: Math.random() * Math.PI * 2, green: Math.random() < .25
+  });
+  (function draw(){
+    ctx.clearRect(0, 0, W, H);
+    pts.forEach(p => {
+      p.y -= p.s; p.a += .01; p.x += Math.sin(p.a) * .35;
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      ctx.beginPath();
+      ctx.fillStyle = p.green ? 'rgba(143,191,58,.5)' : 'rgba(246,221,142,.45)';
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+</script>
+</body>
+</html>
