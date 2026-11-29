@@ -37,7 +37,8 @@
   .geo-bg{
     position:fixed; top:50%; left:50%; width:900px; height:900px;
     transform:translate(-50%,-50%); z-index:-2; pointer-events:none;
-    opacity:.07; animation:geoSpin 90s linear infinite;
+    opacity:.05; animation:geoSpin 120s linear infinite;
+    will-change: transform;
   }
   @keyframes geoSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 
@@ -45,7 +46,7 @@
   nav{
     position:fixed; top:0; left:0; right:0; z-index:50;
     display:flex; justify-content:space-between; align-items:center;
-    padding:14px 5%; backdrop-filter:blur(10px);
+    padding:14px 5%; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
     background:linear-gradient(to bottom,rgba(7,7,10,.85),rgba(7,7,10,0));
     animation:drop 1s ease both;
   }
@@ -82,20 +83,22 @@
 
   .crown{
     width:165px; height:165px; margin:0 auto 10px; position:relative;
-    animation:spinSlow 26s linear infinite;
+    animation:spinSlow 35s linear infinite;
+    will-change: transform;
   }
   .crown-inner{
-    position:absolute; inset:18px; animation:spinRev 18s linear infinite;
+    position:absolute; inset:18px; animation:spinRev 25s linear infinite;
+    will-change: transform;
   }
   @keyframes spinSlow{to{transform:rotate(360deg)}}
   @keyframes spinRev{to{transform:rotate(-360deg)}}
-  .crown svg{width:100%; height:100%; filter:drop-shadow(0 0 18px rgba(212,168,75,.5))}
+  .crown svg{width:100%; height:100%; filter:drop-shadow(0 0 12px rgba(212,168,75,.4))}
 
   .hero h1{
     font-family:'Amiri',serif; font-size:clamp(2.6rem,8vw,5.5rem); line-height:1.3;
     background:linear-gradient(90deg,var(--gold-3),var(--gold-2),var(--gold),var(--gold-2),var(--gold-3));
     background-size:300% auto; -webkit-background-clip:text; background-clip:text; color:transparent;
-    animation:shimmer 5s linear infinite, rise 1.4s .3s ease both;
+    animation:shimmer 6s linear infinite, rise 1.4s .3s ease both;
   }
   @keyframes shimmer{to{background-position:300% center}}
   @keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
@@ -113,21 +116,22 @@
   .cta{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; animation:rise 1.2s 1.3s ease both}
   .btn{
     display:inline-block; padding:14px 34px; border-radius:50px; text-decoration:none;
-    font-weight:600; transition:.4s; position:relative; overflow:hidden;
+    font-weight:600; transition:.3s; position:relative; overflow:hidden;
+    will-change: transform;
   }
-  .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold),var(--gold-3)); color:var(--ink); box-shadow:0 10px 30px rgba(212,168,75,.35)}
-  .btn-gold:hover{transform:translateY(-4px) scale(1.04); box-shadow:0 16px 40px rgba(212,168,75,.55)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold),var(--gold-3)); color:var(--ink); box-shadow:0 8px 25px rgba(212,168,75,.3)}
+  .btn-gold:hover{transform:translateY(-3px); box-shadow:0 12px 30px rgba(212,168,75,.45)}
   .btn-line{border:1px solid var(--gold); color:var(--gold-2)}
-  .btn-line:hover{background:rgba(212,168,75,.12); transform:translateY(-4px)}
+  .btn-line:hover{background:rgba(212,168,75,.12); transform:translateY(-3px)}
   .btn::after{
     content:""; position:absolute; top:0; left:-75%; width:50%; height:100%;
-    background:linear-gradient(120deg,transparent,rgba(255,255,255,.5),transparent);
-    transform:skewX(-20deg); animation:sweep 3.5s infinite;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.4),transparent);
+    transform:skewX(-20deg); animation:sweep 4s infinite;
   }
   @keyframes sweep{0%{left:-75%}60%,100%{left:130%}}
 
   .scroll-hint{position:absolute; bottom:24px; left:50%; transform:translateX(-50%); color:var(--gold); font-size:.8rem; letter-spacing:.2em; animation:bob 2s infinite}
-  @keyframes bob{50%{transform:translate(-50%,8px)}}
+  @keyframes bob{50%{transform:translate(-50%,6px)}}
 
   /* ---------- Decorative SVG Divider ---------- */
   .ornament-divider{
@@ -142,92 +146,79 @@
   .title.in .ornament-path{stroke-dashoffset:0}
 
   /* ---------- Sections ---------- */
-  section{padding:110px 6%; position:relative}
-  .title{text-align:center; margin-bottom:60px}
+  section{padding:100px 6%; position:relative}
+  .title{text-align:center; margin-bottom:50px}
   .title h2{font-family:'Amiri',serif; font-size:clamp(2rem,5vw,3.2rem); color:var(--gold-2)}
-  .title .line{width:0; height:2px; margin:14px auto 0; background:linear-gradient(90deg,transparent,var(--gold),transparent); transition:width 1.6s ease}
+  .title .line{width:0; height:2px; margin:14px auto 0; background:linear-gradient(90deg,transparent,var(--gold),transparent); transition:width 1.4s ease}
   .title.in .line{width:220px}
   .title p{opacity:.7; margin-top:10px}
 
-  .reveal{opacity:0; transform:translateY(60px) scale(.97); transition:opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1)}
+  .reveal{opacity:0; transform:translateY(40px); transition:opacity .8s ease, transform .8s ease}
   .reveal.in{opacity:1; transform:none}
-  .reveal.d1{transition-delay:.15s}.reveal.d2{transition-delay:.3s}.reveal.d3{transition-delay:.45s}
+  .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
 
   /* ---------- About ---------- */
   .about{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; max-width:1200px; margin:auto}
-  .about-img{position:relative; border-radius:28px; overflow:hidden; border:1px solid rgba(212,168,75,.4); box-shadow:0 30px 80px rgba(0,0,0,.6)}
-  .about-img img{width:100%; aspect-ratio:4/5; object-fit:cover; display:block; transition:transform 1.2s ease}
-  .about-img:hover img{transform:scale(1.07)}
+  .about-img{position:relative; border-radius:28px; overflow:hidden; border:1px solid rgba(212,168,75,.4); box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .about-img img{width:100%; aspect-ratio:4/5; object-fit:cover; display:block; transition:transform 1s ease}
+  .about-img:hover img{transform:scale(1.05)}
   .about-img::after{content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(7,7,10,.6),transparent 50%); pointer-events:none}
   .about-text h3{font-family:'Amiri',serif; font-size:2.2rem; color:var(--gold-2); margin-bottom:14px}
   .about-text p{font-size:1.05rem; opacity:.85; margin-bottom:16px}
   .badges{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
-  .badge{padding:8px 16px; border:1px dashed var(--gold); border-radius:30px; font-size:.9rem; color:var(--gold-2); animation:float 4s ease-in-out infinite}
-  .badge:nth-child(2){animation-delay:.6s}.badge:nth-child(3){animation-delay:1.2s}
-  @keyframes float{50%{transform:translateY(-8px)}}
+  .badge{padding:8px 16px; border:1px dashed var(--gold); border-radius:30px; font-size:.9rem; color:var(--gold-2)}
 
   /* ---------- Gallery / Ads ---------- */
   .gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:26px; max-width:1300px; margin:auto}
   .card{
     position:relative; border-radius:24px; overflow:hidden; background:var(--ink-2);
-    border:1px solid rgba(212,168,75,.25); transition:transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s;
-    transform-style:preserve-3d; perspective:900px;
+    border:1px solid rgba(212,168,75,.25); transition:transform .4s ease, box-shadow .4s ease;
+    will-change: transform;
   }
-  .card::before{
-    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
-    background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(246,221,142,.18), transparent 60%);
-    opacity:0; transition:opacity .4s;
-  }
-  .card:hover::before{opacity:1}
-  .card:hover{box-shadow:0 30px 60px rgba(212,168,75,.25); border-color:var(--gold)}
+  .card:hover{box-shadow:0 20px 40px rgba(212,168,75,.2); border-color:var(--gold); transform:translateY(-6px)}
   .card .ph{aspect-ratio:4/5; overflow:hidden; background:linear-gradient(135deg,#2a1d07,#0d3a20)}
-  .card img{width:100%; height:100%; object-fit:cover; display:block; transition:transform 1.2s ease}
-  .card:hover img{transform:scale(1.12) rotate(1deg)}
+  .card img{width:100%; height:100%; object-fit:cover; display:block; transition:transform 1s ease}
+  .card:hover img{transform:scale(1.08)}
   .card .tag{
     position:absolute; top:14px; right:14px; z-index:3; background:var(--gold); color:var(--ink);
     font-weight:700; padding:6px 14px; border-radius:20px; font-size:.8rem;
-    animation:pulse 2.4s infinite;
   }
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,168,75,.6)}50%{box-shadow:0 0 0 12px rgba(212,168,75,0)}}
   .card .info{padding:20px 22px 24px}
   .card h4{font-family:'Amiri',serif; font-size:1.5rem; color:var(--gold-2)}
   .card p{font-size:.92rem; opacity:.75}
-  .card .price{margin-top:10px; color:var(--pist); font-weight:600}
 
   /* ---------- Ad banner (rotating ticker) ---------- */
-  .ticker{overflow:hidden; white-space:nowrap; border-block:1px solid rgba(212,168,75,.3); padding:18px 0; background:rgba(212,168,75,.06)}
-  .ticker-track{display:inline-block; animation:tick 28s linear infinite; font-family:'Amiri',serif; font-size:1.6rem; color:var(--gold-2)}
+  .ticker{overflow:hidden; white-space:nowrap; border-block:1px solid rgba(212,168,75,.3); padding:16px 0; background:rgba(212,168,75,.06)}
+  .ticker-track{display:inline-block; animation:tick 35s linear infinite; font-family:'Amiri',serif; font-size:1.5rem; color:var(--gold-2); will-change: transform;}
   .ticker-track span{margin:0 34px}
   .ticker-track b{color:var(--pist)}
   @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* ---------- Story / process ---------- */
   .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:30px; max-width:1100px; margin:auto}
-  .step{text-align:center; padding:34px 22px; border-radius:24px; background:linear-gradient(170deg,rgba(212,168,75,.08),transparent); border:1px solid rgba(212,168,75,.2); transition:.5s}
-  .step:hover{transform:translateY(-12px); border-color:var(--gold)}
-  .step .num{font-family:'Cinzel',serif; font-size:2.8rem; color:var(--gold); animation:spinY 6s linear infinite}
-  @keyframes spinY{to{transform:rotateY(360deg)}}
+  .step{text-align:center; padding:34px 22px; border-radius:24px; background:linear-gradient(170deg,rgba(212,168,75,.08),transparent); border:1px solid rgba(212,168,75,.2); transition:.4s}
+  .step:hover{transform:translateY(-8px); border-color:var(--gold)}
+  .step .num{font-family:'Cinzel',serif; font-size:2.8rem; color:var(--gold)}
   .step h5{font-size:1.2rem; margin:10px 0; color:var(--gold-2)}
   .step p{opacity:.75; font-size:.95rem}
 
   /* ---------- Order ---------- */
   .order{
-    text-align:center; border-radius:36px; padding:80px 6%; margin:0 4%;
+    text-align:center; border-radius:36px; padding:70px 6%; margin:0 4%;
     background:
-      radial-gradient(circle at top,rgba(212,168,75,.25),transparent 60%),
+      radial-gradient(circle at top,rgba(212,168,75,.2),transparent 60%),
       linear-gradient(180deg,#14100a,#07070a);
     border:1px solid rgba(212,168,75,.4); position:relative; overflow:hidden;
   }
   .order h2{font-family:'Amiri',serif; font-size:clamp(2rem,5vw,3.4rem); color:var(--gold-2)}
   .order p{opacity:.8; margin:14px auto 30px; max-width:560px}
   .phone{
-    display:inline-block; font-family:'Cinzel',serif; font-size:clamp(1.6rem,4vw,2.6rem);
+    display:inline-block; font-family:'Cinzel',serif; font-size:clamp(1.5rem,3.5vw,2.4rem);
     color:var(--ink); background:linear-gradient(90deg,var(--gold-2),var(--gold),var(--gold-2));
-    background-size:200% auto; padding:18px 40px; border-radius:60px; text-decoration:none;
-    box-shadow:0 14px 40px rgba(212,168,75,.45); animation:shimmer 4s linear infinite, bounceIn 1s ease both;
-    direction:ltr; letter-spacing:.05em;
+    background-size:200% auto; padding:16px 36px; border-radius:60px; text-decoration:none;
+    box-shadow:0 10px 30px rgba(212,168,75,.35); animation:shimmer 5s linear infinite;
+    direction:ltr; letter-spacing:.05em; will-change: transform;
   }
-  @keyframes bounceIn{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
   .wa{margin-top:22px}
   .wa a{
     display:inline-flex; align-items:center; gap:8px;
@@ -235,44 +226,40 @@
     padding:10px 24px; border-radius:30px; border:1px dashed var(--pist);
     transition:.3s;
   }
-  .wa a:hover{background:rgba(143,191,58,.15); transform:translateY(-3px)}
-  .order .orb{position:absolute; border-radius:50%; background:rgba(212,168,75,.15); filter:blur(30px); animation:drift 12s ease-in-out infinite}
-  @keyframes drift{50%{transform:translate(40px,-30px)}}
+  .wa a:hover{background:rgba(143,191,58,.15); transform:translateY(-2px)}
+  .order .orb{position:absolute; border-radius:50%; background:rgba(212,168,75,.12); filter:blur(40px); pointer-events:none}
 
   /* ---------- Footer ---------- */
-  footer{text-align:center; padding:50px 6% 40px; border-top:1px solid rgba(212,168,75,.2); margin-top:90px}
+  footer{text-align:center; padding:45px 6% 35px; border-top:1px solid rgba(212,168,75,.2); margin-top:80px}
   footer .f-logo{font-family:'Amiri',serif; font-size:2rem; color:var(--gold)}
   footer p{opacity:.6; font-size:.9rem; margin-top:6px}
   .dev{
-    display:inline-block; margin-top:24px; padding:10px 22px; border-radius:30px;
-    border:1px solid rgba(143,191,58,.6); color:var(--pist); font-size:.9rem;
-    animation:glow 3s ease-in-out infinite;
+    display:inline-block; margin-top:20px; padding:8px 20px; border-radius:30px;
+    border:1px solid rgba(143,191,58,.5); color:var(--pist); font-size:.9rem;
   }
-  @keyframes glow{50%{box-shadow:0 0 22px rgba(143,191,58,.5)}}
 
   /* ---------- Floating WhatsApp button ---------- */
   .fab{
-    position:fixed; bottom:24px; left:24px; z-index:60; width:62px; height:62px; border-radius:50%;
+    position:fixed; bottom:24px; left:24px; z-index:60; width:58px; height:58px; border-radius:50%;
     display:grid; place-items:center; background:linear-gradient(135deg,#25D366,#128C7E);
-    color:#fff; box-shadow:0 10px 30px rgba(37,211,102,.45); text-decoration:none;
-    animation:ring 2.8s infinite; transition:.3s;
+    color:#fff; box-shadow:0 8px 25px rgba(37,211,102,.4); text-decoration:none;
+    transition:.3s; will-change: transform;
   }
-  .fab:hover{transform:scale(1.1)}
+  .fab:hover{transform:scale(1.08)}
   body[lang="en"] .fab{left:auto; right:24px}
-  @keyframes ring{0%,100%{transform:rotate(0)}5%{transform:rotate(-14deg)}10%{transform:rotate(14deg)}15%{transform:rotate(-8deg)}20%{transform:rotate(0)}}
 
   /* ---------- Responsive ---------- */
   @media(max-width:850px){
     .about{grid-template-columns:1fr}
     .nav-links a:not(.lang-btn){display:none}
-    section{padding:80px 5%}
+    section{padding:70px 5%}
   }
 </style>
 </head>
 <body lang="ar">
 <div class="marble"></div>
 
-<!-- Programming Art: Animated Geometric Mandala Background -->
+<!-- Programming Art: Animated Geometric Mandala Background (Optimized) -->
 <svg class="geo-bg" viewBox="0 0 400 400" fill="none" stroke="#d4a84b" stroke-width="1">
   <circle cx="200" cy="200" r="190"/>
   <circle cx="200" cy="200" r="150" stroke-dasharray="6 6"/>
@@ -352,7 +339,7 @@
 <section id="about">
   <div class="about">
     <div class="about-img reveal">
-      <img src="vava4.jpg" alt="Chef Muhammed El-Hasan">
+      <img src="vava4.jpg" alt="Chef Muhammed El-Hasan" loading="lazy">
     </div>
     <div class="about-text reveal d2">
       <div class="title" style="text-align:right">
@@ -411,14 +398,14 @@
 <section id="order" style="padding-top:40px">
   <div class="order reveal">
     <div class="orb" style="width:260px;height:260px;top:-80px;left:-60px"></div>
-    <div class="orb" style="width:200px;height:200px;bottom:-60px;right:-40px;animation-delay:3s"></div>
+    <div class="orb" style="width:200px;height:200px;bottom:-60px;right:-40px"></div>
     <h2 class="ar-only">اطلب الآن</h2>
     <h2 class="en-only">Order Now</h2>
     <p class="ar-only">للطلبات والاستفسارات والمناسبات، تواصل معنا مباشرة عبر واتساب أو الهاتف.</p>
     <p class="en-only">For orders, inquiries and events, contact us directly via WhatsApp or phone.</p>
-    <a class="phone" href="https://wa.me/905822108352?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B4%D9%8A%D9%81%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9" target="_blank" rel="noopener">+90 582 210 83 52</a>
+    <a class="phone" href="https://wa.me/905822108352?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8b%20%D8%A7%D9%84%D8%B4%D9%8A%D9%81%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9" target="_blank" rel="noopener">+90 582 210 83 52</a>
     <div class="wa">
-      <a href="https://wa.me/905822108352?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B4%D9%8A%D9%81%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9" target="_blank" rel="noopener">
+      <a href="https://wa.me/905822108352?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8b%20%D8%A7%D9%84%D8%B4%D9%8A%D9%81%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9" target="_blank" rel="noopener">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
         <span class="ar-only">راسلنا مباشرة على واتساب</span>
         <span class="en-only">Message us directly on WhatsApp</span>
@@ -437,7 +424,7 @@
 </footer>
 
 <a class="fab" href="https://wa.me/905822108352?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A7%D9%84%D8%B4%D9%8A%D9%81%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9" target="_blank" rel="noopener" aria-label="WhatsApp">
-  <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
 </a>
 
 <script>
@@ -519,19 +506,8 @@
         </div>
       `;
       container.appendChild(card);
-
-      // 3D tilt + light shimmer on cards
-      card.addEventListener('mousemove', e => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        card.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
-        card.style.setProperty('--my', `${(y + 0.5) * 100}%`);
-        card.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-8px)`;
-      });
-      card.addEventListener('mouseleave', () => card.style.transform = '');
     });
 
-    // Observe newly added elements
     document.querySelectorAll('.reveal, .title').forEach(el => io.observe(el));
   }
 
@@ -549,53 +525,38 @@
   // Scroll reveal
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: .15 });
+  }, { threshold: .1 });
 
   renderGallery();
 
-  // Live sync if admin modifies products in another tab
   window.addEventListener('storage', (e) => {
     if (e.key === 'baklava_products_v1') {
       renderGallery();
     }
   });
 
-  // Golden & Pistachio particles + constellation lines
+  // Optimized Lightweight Particles (Smooth on weak devices)
   const cv = document.getElementById('particles'), ctx = cv.getContext('2d');
   let W, H, pts = [];
   function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
-  resize(); addEventListener('resize', resize);
-  for (let i = 0; i < 75; i++) pts.push({
+  resize(); window.addEventListener('resize', resize);
+  
+  for (let i = 0; i < 35; i++) pts.push({
     x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-    r: Math.random() * 2.4 + .5, s: Math.random() * .6 + .15,
-    a: Math.random() * Math.PI * 2, green: Math.random() < .28
+    r: Math.random() * 2 + .4, s: Math.random() * .4 + .1,
+    green: Math.random() < .25
   });
+
   (function draw(){
     ctx.clearRect(0, 0, W, H);
     for (let i = 0; i < pts.length; i++) {
       const p = pts[i];
-      p.y -= p.s; p.a += .012; p.x += Math.sin(p.a) * .45;
+      p.y -= p.s;
       if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-
-      // Subtle golden connecting threads between close particles
-      for (let j = i + 1; j < pts.length; j++) {
-        const p2 = pts[j];
-        const dx = p.x - p2.x, dy = p.y - p2.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 95) {
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(212, 168, 75, ${(1 - dist / 95) * 0.14})`;
-          ctx.lineWidth = 0.6;
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.stroke();
-        }
-      }
-
       ctx.beginPath();
-      ctx.fillStyle = p.green ? 'rgba(143,191,58,.65)' : 'rgba(246,221,142,.6)';
-      ctx.shadowBlur = 10; ctx.shadowColor = p.green ? '#8fbf3a' : '#d4a84b';
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = p.green ? 'rgba(143,191,58,.55)' : 'rgba(246,221,142,.5)';
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
     }
     requestAnimationFrame(draw);
   })();
